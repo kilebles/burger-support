@@ -28,8 +28,11 @@ async def main():
     dp.message.middleware(AlbumMiddleware())
     dp.include_router(router)
 
-    await set_commands(bot)
-    logger.info("Bot commands set, starting polling")
+    try:
+        await set_commands(bot)
+    except Exception as exc:
+        logger.warning(f"Could not set bot commands at startup (continuing to polling): {exc}")
+    logger.info("Starting polling")
     await dp.start_polling(bot)
 
 
